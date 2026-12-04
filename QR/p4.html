@@ -40,19 +40,28 @@
     <p class="qr-intro">Scan a QR code to open the project on your phone.</p>
 
     <div class="qr-grid">
-      <article class="hobby qr-card card--pink" data-project="actjs">
-        <div class="qr-box"></div>
+      <article class="hobby qr-card card--pink">
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=500x500&amp;margin=10&amp;data=https%3A%2F%2Fjudithhumarang06-design.github.io%2Fjoditcute%2FACT%2520JS%2F" alt="QR code for ACT JS">
+        </div>
         <h3>ACT JS</h3>
+        <a href="https://judithhumarang06-design.github.io/joditcute/ACT%20JS/" class="btn-pill btn-pill--solid">Open</a>
       </article>
 
-      <article class="hobby qr-card card--beige" data-project="api">
-        <div class="qr-box"></div>
+      <article class="hobby qr-card card--beige">
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=500x500&amp;margin=10&amp;data=https%3A%2F%2Fjudithhumarang06-design.github.io%2Fjoditcute%2FAPI%2F" alt="QR code for API">
+        </div>
         <h3>API</h3>
+        <a href="https://judithhumarang06-design.github.io/joditcute/API/" class="btn-pill btn-pill--solid">Open</a>
       </article>
 
-      <article class="hobby qr-card card--lilac" data-project="bento">
-        <div class="qr-box"></div>
+      <article class="hobby qr-card card--lilac">
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=500x500&amp;margin=10&amp;data=https%3A%2F%2Fjudithhumarang06-design.github.io%2Fjoditcute%2FBENTO%2F" alt="QR code for BENTO">
+        </div>
         <h3>BENTO</h3>
+        <a href="https://judithhumarang06-design.github.io/joditcute/BENTO/" class="btn-pill btn-pill--solid">Open</a>
       </article>
     </div>
 
@@ -64,42 +73,5 @@
   <footer class="footer">
     <p>Humarang, Judith M. (BSIT 3-2)</p>
   </footer>
-
-  <script>
-    // ILAGAY DITO ANG LINKS MO
-    const links = {
-      actjs: '',              // hal. 'https://username.github.io/act-js/'
-      api: '',                // hal. 'https://username.github.io/api/'
-      bento: 'project1.html'  // bento grid page mo
-    };
-
-    document.querySelectorAll('.qr-card').forEach(function (card) {
-      const link = links[card.dataset.project];
-      const box = card.querySelector('.qr-box');
-
-      if (!link) {
-        box.innerHTML = '<p>Wala pang link</p>';
-        return;
-      }
-
-      // Ginagawang buong URL para mabuksan ng phone
-      const url = new URL(link, window.location.href).href;
-
-      if (!url.startsWith('http') || url.includes('//localhost') || url.includes('//127.0.0.1')) {
-        box.innerHTML = '<p>I-upload muna online (hal. GitHub Pages) para gumana ang QR</p>';
-      } else {
-        const img = document.createElement('img');
-        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=10&data=' + encodeURIComponent(url);
-        img.alt = 'QR code for ' + card.querySelector('h3').textContent;
-        box.appendChild(img);
-      }
-
-      const open = document.createElement('a');
-      open.href = url;
-      open.className = 'btn-pill btn-pill--solid';
-      open.textContent = 'Open';
-      card.appendChild(open);
-    });
-  </script>
 </body>
 </html>
